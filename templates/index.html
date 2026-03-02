@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Librería</title>
+</head>
+<body>
+
+<h1>Lista de Libros</h1>
+
+<a href="/crear">Agregar Libro</a>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Título</th>
+        <th>Autor</th>
+        <th>Año</th>
+        <th>Género</th>
+        <th>Acciones</th>
+    </tr>
+
+    {% for libro in libros %}
+    <tr>
+        <td>{{ libro.id }}</td>
+        <td>{{ libro.titulo }}</td>
+        <td>{{ libro.autor }}</td>
+        <td>{{ libro.anio }}</td>
+        <td>{{ libro.genero }}</td>
+        <td>
+            <a href="/editar/{{ libro.id }}">Editar</a>
+            <a href="/eliminar/{{ libro.id }}">Eliminar</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>
